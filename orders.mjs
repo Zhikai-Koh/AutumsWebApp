@@ -49,6 +49,11 @@ export async function initializeOrders() {
     );
     ALTER TABLE pickup_orders ADD COLUMN IF NOT EXISTS pickup_at timestamptz;
     ALTER TABLE pickup_orders ADD COLUMN IF NOT EXISTS pickup_date date;
+    ALTER TABLE pickup_orders ADD COLUMN IF NOT EXISTS order_status text;
+    ALTER TABLE pickup_orders ADD COLUMN IF NOT EXISTS order_status_updated_at timestamptz;
+    UPDATE pickup_orders SET order_status = 'pending_preparation',
+      order_status_updated_at = COALESCE(paid_at, now())
+      WHERE payment_status = 'paid' AND order_status IS NULL;
   `)
 }
 
@@ -115,7 +120,8 @@ export async function recordCheckoutEvent(event) {
       if (!email) throw new Error('Paid checkout has no customer email.')
       await client.query(`
         UPDATE pickup_orders SET payment_status = 'paid', paid_at = now(),
-          customer_name = $2,
+          order_status = COALESCE(order_status, 'pending_preparation'),
+          order_status_updated_at = COALESCE(order_status_updated_at, now()), customer_name = $2,
           customer_email = $3, customer_phone = $4 WHERE id = $1
       `, [order.id, customer.name || null, email, phone])
       const content = notificationContent(order, { ...customer, email, phone })

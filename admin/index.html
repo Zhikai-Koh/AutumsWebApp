@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Autumn’s Bakehouse · Order dashboard</title>
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div><p class="eyebrow">Autumn’s Bakehouse · Local admin</p><h1>Order dashboard</h1></div>
+      <button id="refresh" type="button">Refresh orders</button>
+    </header>
+    <p>Track payments and update pickup preparation. Payment status comes from Stripe.</p>
+    <div class="filters">
+      <label>Order status
+        <select id="order-filter">
+          <option value="">All statuses</option>
+          <option value="pending_preparation">Pending preparation</option>
+          <option value="preparing">Preparing</option>
+          <option value="ready_for_pickup">Ready for pickup</option>
+          <option value="collected">Collected</option>
+          <option value="cancelled">Cancelled</option>
+        </select>
+      </label>
+      <label>Payment status
+        <select id="payment-filter">
+          <option value="">All payments</option>
+          <option value="paid">Paid</option>
+          <option value="pending">Pending</option>
+          <option value="payment_failed">Payment failed</option>
+          <option value="checkout_failed">Checkout failed</option>
+        </select>
+      </label>
+    </div>
+    <p id="message" role="status" aria-live="polite"></p>
+    <section id="orders" aria-label="Orders"></section>
+  </main>
+</body>
+</html>

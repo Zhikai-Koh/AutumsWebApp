@@ -24,6 +24,14 @@ Edit `BAKERY_EMAIL` to change the bakery recipient. It defaults to the tester ad
 
 The backend records each paid order and queues its two emails in the same database transaction. A background worker retries failed deliveries. The database tracks processed Stripe events and notification status across restarts.
 
+## Local order dashboard
+
+With `DATABASE_URL` configured, run `npm run admin` in a separate PowerShell window. Open `http://127.0.0.1:4343`. The dashboard shows the latest 200 orders and can filter them by order and payment status.
+
+For paid orders, choose Pending preparation, Preparing, Ready for pickup, Collected or Cancelled and save the change. Payment status is read from the recorded Stripe events and cannot be edited in the dashboard. Cancelling an order here does not refund the payment.
+
+This dashboard is for local testing only and has no staff login. Do not deploy `admin-server.mjs` as the online admin service. Choose an online access solution before making a staff dashboard public.
+
 ## Deployment
 
 For a Render web service, use `npm install && npm run build` as the build command and `npm start` as the start command. Set `APP_URL` to the public HTTPS site URL and `DATABASE_URL` to the persistent PostgreSQL connection URL. Set the Stripe, Resend and email settings in the service environment.
